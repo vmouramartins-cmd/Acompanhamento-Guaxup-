@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#1f3864">
+<title>Guaxupé · Sistema de Fiscalização Eletrônica</title>
+<style>
+  :root{
+    --azul:#1f3864;
+    --bg:#f4f6f9;
+    --card:#ffffff;
+    --texto:#1a1f29;
+    --texto-sec:#5b6472;
+    --borda:#e2e6ec;
+    --verde:#1d8a4a;
+    --verde-bg:#e6f6ec;
+    --amarelo:#8a6d1d;
+    --amarelo-bg:#fdf3dd;
+    --vermelho:#b42318;
+    --vermelho-bg:#fde9e7;
+    --azul-tag-bg:#e8eefc;
+    --azul-tag:#2a4a82;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--texto);}
+  header.top{background:var(--azul);color:#fff;padding:18px 20px 16px;position:sticky;top:0;z-index:5;}
+  header.top h1{font-size:19px;margin:0;font-weight:700;}
+  header.top .sub{font-size:12.5px;opacity:.85;margin-top:2px;}
+  .backlink{color:#fff;opacity:.9;font-size:14px;text-decoration:none;display:inline-block;margin-bottom:10px;cursor:pointer;}
+  .search{margin:14px 0 0;}
+  .search input{width:100%;padding:11px 14px;border-radius:10px;border:none;font-size:14.5px;outline:none;}
+
+  .resumo{display:flex;gap:10px;padding:14px 20px;max-width:720px;margin:0 auto;flex-wrap:wrap;}
+  .resumo .box{flex:1;min-width:230px;background:#fff;border:1px solid var(--borda);border-radius:12px;padding:12px 14px;}
+  .resumo .box .lbl{font-size:11px;letter-spacing:.04em;color:var(--texto-sec);font-weight:700;text-transform:uppercase;}
+  .resumo .box .val{font-size:14.5px;font-weight:700;margin-top:4px;}
+  .resumo .box .meta{font-size:12px;color:var(--texto-sec);margin-top:2px;}
+  .resumo .box.ultimo{border-left:4px solid var(--verde);}
+  .resumo .box.proximo{border-left:4px solid var(--azul);}
+
+  .chipbar{display:flex;gap:8px;overflow-x:auto;padding:0 20px 0;background:var(--bg);max-width:720px;margin:0 auto;}
+  .chipbar2{display:flex;gap:8px;overflow-x:auto;padding:10px 20px 12px;background:var(--bg);max-width:720px;margin:0 auto;}
+  .chip{border:1px solid var(--borda);background:#fff;color:var(--texto-sec);padding:7px 14px;border-radius:999px;font-size:13.5px;white-space:nowrap;cursor:pointer;flex:none;}
+  .chip.active{background:var(--azul);border-color:var(--azul);color:#fff;}
+  .estudolabel{font-size:11px;letter-spacing:.04em;color:var(--texto-sec);padding:0 20px;margin-top:2px;font-weight:600;max-width:720px;margin-left:auto;margin-right:auto;}
+  main{padding:10px 20px 40px;max-width:720px;margin:0 auto;}
+  .card{background:var(--card);border:1px solid var(--borda);border-radius:12px;padding:14px 16px;margin-bottom:12px;cursor:pointer;}
+  .card h3{margin:0 0 2px;font-size:15.5px;}
+  .card .meta{font-size:12.5px;color:var(--texto-sec);margin-bottom:10px;}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;}
+  .tag{font-size:11.5px;padding:3px 9px;border-radius:999px;background:var(--azul-tag-bg);color:var(--azul-tag);font-weight:600;}
+  .tag.ok{background:var(--verde-bg);color:var(--verde);}
+  .tag.pend{background:var(--amarelo-bg);color:var(--amarelo);}
+  .tag.rep{background:var(--vermelho-bg);color:var(--vermelho);}
+  .linhaservico{font-size:12.5px;color:var(--texto-sec);border-top:1px solid var(--borda);padding-top:8px;margin-top:4px;}
+  .linhaservico b{color:var(--texto);}
+  .hidden{display:none !important;}
+  /* detail */
+  .detailhead{background:var(--azul);color:#fff;padding:16px 20px 18px;}
+  .detail-info{background:#fff;margin:14px 20px 0;border-radius:12px;border:1px solid var(--borda);padding:4px 16px;max-width:680px;margin-left:auto;margin-right:auto;}
+  .detail-info .row2{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--borda);font-size:13.5px;gap:12px;}
+  .detail-info .row2:last-child{border-bottom:none;}
+  .detail-info .row2 .k{color:var(--texto-sec);}
+  .detail-info .row2 .v{text-align:right;font-weight:600;}
+  .maplink{display:block;text-align:center;margin:14px auto 0;background:#fff;border:1px solid var(--borda);color:var(--azul);font-weight:700;padding:12px;border-radius:10px;text-decoration:none;font-size:14px;max-width:680px;}
+  .etapas{margin:16px auto 30px;background:#fff;border-radius:12px;border:1px solid var(--borda);overflow:hidden;max-width:680px;}
+  .etapa{display:flex;align-items:center;justify-content:space-between;padding:15px 16px;border-bottom:1px solid var(--borda);}
+  .etapa:last-child{border-bottom:none;}
+  .etapa .nome{font-size:14.5px;font-weight:600;}
+  .etapa .status{font-size:12px;padding:4px 10px;border-radius:999px;background:var(--azul-tag-bg);color:var(--azul-tag);white-space:nowrap;}
+  .etapa .status.ok{background:var(--verde-bg);color:var(--verde);}
+  .etapa .status.pend{background:var(--amarelo-bg);color:var(--amarelo);}
+  .etapa .status.vazio{background:#f0f1f3;color:var(--texto-sec);}
+  .footnote{text-align:center;font-size:11.5px;color:var(--texto-sec);padding:16px 20px 26px;}
+</style>
+</head>
+<body>
+
+<!-- ===== LISTA ===== -->
+<div id="viewList">
+  <header class="top">
+    <h1>Guaxupé · Fiscalização Eletrônica</h1>
+    <div class="sub" id="subLista">Contrato 202/2026 · GCT · 13 pontos</div>
+    <div class="search"><input id="buscaInput" type="search" placeholder="Pesquisar: avenida, bairro ou item"></div>
+  </header>
+
+  <div class="resumo" id="resumoGlobal"></div>
+
+  <div class="estudolabel">ESTUDO TÉCNICO</div>
+  <div class="chipbar2" id="chipsEstudo">
+    <div class="chip active" data-e="todos">Todos</div>
+    <div class="chip" data-e="Aprovado">Aprovado</div>
+    <div class="chip" data-e="Pendente aprovação">Pendente aprovação</div>
+    <div class="chip" data-e="Ajuste de Estudo Técnico">Ajuste de Estudo Técnico</div>
+  </div>
+
+  <main id="listaPontos"></main>
+  <div class="footnote">Página estática · atualizada manualmente pela equipe GCT.</div>
+</div>
+
+<!-- ===== DETALHE ===== -->
+<div id="viewDetail" class="hidden">
+  <div class="detailhead">
+    <div class="backlink" onclick="irParaLista()">‹ Voltar à lista</div>
+    <h1 id="detTitulo" style="font-size:17px;"></h1>
+  </div>
+
+  <div class="detail-info" id="detInfo"></div>
+
+  <a class="maplink" id="detMapa" href="#" target="_blank" rel="noopener">📍 Abrir no mapa</a>
+
+  <div class="etapas" id="listaEtapas"></div>
+</div>
+
+<script>
+/* ========= DADOS: 13 pontos de Guaxupé/MG (Contrato 202/2026 - GCT) =========
+   Cada etapa: {status: 'pendente' | 'ok' | 'previsto', data: 'AAAA-MM-DD' ou null}
+   Para atualizar o andamento de uma obra, edite os campos "etapas" abaixo. */
+const ETAPAS = ["Recebimento do equipamento","Estudo técnico aprovado","Padrão","Alimentação","Postes","Laços","Gabinetes","Sinalização","Aferição"];
+
+function etapasVazias(){
+  const obj = {};
+  ETAPAS.forEach(e=> obj[e] = {status:"pendente", data:null});
+  return obj;
+}
+
+const PONTOS = [
+  {item:1, via:"Avenida Dona Floriana", desc:"altura do nº2200", bairro:"Jardim Aviação", ref:"Proximidade à Loja Construaí Minchillo", tipo:"Velocidade", faixas:1, estudo:"Pendente aprovação", etapas:etapasVazias()},
+  {item:2, via:"Avenida Dona Floriana", desc:"altura do nº2225", bairro:"Jardim Aviação", ref:"Proximidade à Oficina Benedetti", tipo:"Velocidade", faixas:1, estudo:"Pendente aprovação", etapas:etapasVazias()},
+  {item:3, via:"Avenida Dona Floriana", desc:"altura do nº716", bairro:"Centro", ref:"Praça da Saudade", tipo:"Velocidade", faixas:2, estudo:"Pendente aprovação", etapas:etapasVazias()},
+  {item:4, via:"Avenida Aníbal Ribeiro do Valle", desc:"altura do nº150", bairro:"Vila Santo Antônio", ref:"Proximidade ao Fórum da Comarca de Guaxupé", tipo:"Velocidade", faixas:2, estudo:"Pendente aprovação", etapas:etapasVazias()},
+  {item:5, via:"Avenida Dr. José Felippe da Silva", desc:"500m, sentido leste/oeste", bairro:"Jardim Limoeiro", ref:"Proximidade à rotatória da Avenida Valdomiro Cecílio Ribeiro", tipo:"Velocidade", faixas:1, estudo:"Pendente aprovação", etapas:etapasVazias()},
+  {item:6, via:"Avenida Dr. José Felippe da Silva", desc:"1.700m, sentido leste/oeste", bairro:"Jardim Limoeiro", ref:"Proximidade à rotatória de acesso ao Bairro Ouro Verde", tipo:"Velocidade", faixas:1, estudo:"Pendente aprovação", etapas:etapasVazias()},
+  {item:7, via:"Avenida José Lázaro de Moraes", desc:"altura do nº1500", bairro:"Jardim Alvorada", ref:"Proximidade ao Supermercado BH", tipo:"Velocidade", faixas:2, estudo:"Pendente aprovação", etapas:etapasVazias()},
+  {item:8, via:"Avenida Felipe Elias Zeitune", desc:"altura do nº1700", bairro:"Angola", ref:"Proximidade à Assoxupé Club", tipo:"Velocidade", faixas:2, estudo:"Pendente aprovação", etapas:etapasVazias()},
+  {item:9, via:"Avenida dos Inconfidentes", desc:"altura do nº523", bairro:"Centro", ref:"Proximidade à Padaria Sabor de Minas", tipo:"Velocidade", faixas:2, estudo:"Pendente aprovação", etapas:etapasVazias()},
+  {item:10, via:"Avenida Conde Ribeiro do Valle", desc:"altura do nº1210", bairro:"Centro", ref:"Proximidade à CTA DECAR", tipo:"Velocidade", faixas:1, estudo:"Pendente aprovação", etapas:etapasVazias()},
+  {item:11, via:"Avenida Conde Ribeiro do Valle", desc:"altura do nº1049", bairro:"Centro", ref:"Proximidade ao Seo Conde", tipo:"Velocidade", faixas:1, estudo:"Pendente aprovação", etapas:etapasVazias()},
+  {item:12, via:"Av. Conde Ribeiro do Valle x Rua Pereira Nascimento / Av. Conde Ribeiro do Valle x Rua João Pessoa", desc:"cruzamentos", bairro:"Centro", ref:"Proximidade às Lojas Pernambucanas e à Administração Fazendária de Guaxupé", tipo:"Avanço de sinal vermelho", faixas:3, estudo:"Pendente aprovação", etapas:etapasVazias()},
+  {item:13, via:"Av. Amazonas x Rua Sergipe / Av. Amazonas x Rua João Maria D. Curtio", desc:"cruzamentos", bairro:"Polo Industrial", ref:"Proximidade à Loja Guaxucabos e Molinari", tipo:"Avanço de sinal vermelho", faixas:4, estudo:"Pendente aprovação", etapas:etapasVazias()},
+];
+
+/* ========= RESUMO GLOBAL (tela inicial) ========= */
+function formatarData(iso){
+  if(!iso) return "";
+  const [a,m,d] = iso.split("-");
+  return `${d}/${m}/${a}`;
+}
+function calcularResumoGlobal(){
+  let ultimo = null;   // {data, etapa, ponto}
+  let proximo = null;  // {data, etapa, ponto}
+  PONTOS.forEach(p=>{
+    ETAPAS.forEach(e=>{
+      const s = p.etapas[e];
+      if(s.status==="ok" && s.data){
+        if(!ultimo || s.data > ultimo.data) ultimo = {data:s.data, etapa:e, ponto:p};
+      }
+      if(s.status==="previsto" && s.data){
+        if(!proximo || s.data < proximo.data) proximo = {data:s.data, etapa:e, ponto:p};
+      }
+    });
+  });
+  return {ultimo, proximo};
+}
+function renderResumoGlobal(){
+  const {ultimo, proximo} = calcularResumoGlobal();
+  const cont = document.getElementById('resumoGlobal');
+  const htmlUltimo = ultimo
+    ? `<div class="val">${ultimo.etapa} — ${formatarData(ultimo.data)}</div><div class="meta">Item ${ultimo.ponto.item} · ${ultimo.ponto.via}</div>`
+    : `<div class="val">Nenhum serviço concluído ainda</div>`;
+  const htmlProximo = proximo
+    ? `<div class="val">${proximo.etapa} — ${formatarData(proximo.data)}</div><div class="meta">Item ${proximo.ponto.item} · ${proximo.ponto.via}</div>`
+    : `<div class="val">Nenhuma data prevista cadastrada</div>`;
+  cont.innerHTML = `
+    <div class="box ultimo"><div class="lbl">Último serviço concluído</div>${htmlUltimo}</div>
+    <div class="box proximo"><div class="lbl">Próximo serviço previsto</div>${htmlProximo}</div>
+  `;
+}
+
+/* ========= NAVEGAÇÃO ========= */
+let pontoAtual = null;
+
+function irParaLista(){
+  document.getElementById('viewDetail').classList.add('hidden');
+  document.getElementById('viewList').classList.remove('hidden');
+  renderLista();
+}
+function abrirDetalhe(item){
+  pontoAtual = PONTOS.find(p=>p.item===item);
+  document.getElementById('viewList').classList.add('hidden');
+  document.getElementById('viewDetail').classList.remove('hidden');
+  renderDetalhe();
+}
+
+/* ========= RENDER LISTA ========= */
+let filtroEstudo = 'todos';
+
+function tagEstudo(estudo){
+  if(estudo==='Aprovado') return '<span class="tag ok">Aprovado</span>';
+  if(estudo==='Ajuste de Estudo Técnico') return '<span class="tag rep">Ajuste de Estudo Técnico</span>';
+  return '<span class="tag pend">Pendente aprovação</span>';
+}
+function pontoBate(p, busca){
+  if(!busca) return true;
+  const alvo = (p.via+" "+p.bairro+" "+p.item+" "+p.ref).toLowerCase();
+  return alvo.includes(busca.toLowerCase());
+}
+function ultimoEProximoDoPonto(p){
+  let ultimo=null, proximo=null;
+  ETAPAS.forEach(e=>{
+    const s = p.etapas[e];
+    if(s.status==="ok" && s.data && (!ultimo || s.data>ultimo.data)) ultimo={etapa:e,data:s.data};
+    if(s.status==="previsto" && s.data && (!proximo || s.data<proximo.data)) proximo={etapa:e,data:s.data};
+  });
+  return {ultimo, proximo};
+}
+
+function renderLista(){
+  const busca = document.getElementById('buscaInput').value.trim();
+  const cont = document.getElementById('listaPontos');
+  cont.innerHTML = '';
+
+  let lista = PONTOS.filter(p=>pontoBate(p,busca));
+  if(filtroEstudo !== 'todos') lista = lista.filter(p=>p.estudo===filtroEstudo);
+
+  if(lista.length===0){
+    cont.innerHTML = '<div style="text-align:center;color:var(--texto-sec);padding:30px 0;font-size:14px;">Nenhum ponto encontrado.</div>';
+    return;
+  }
+
+  lista.forEach(p=>{
+    const {ultimo, proximo} = ultimoEProximoDoPonto(p);
+    const div = document.createElement('div');
+    div.className = 'card';
+    div.onclick = ()=>abrirDetalhe(p.item);
+    div.innerHTML = `
+      <h3>${p.via}${p.desc?(' - '+p.desc):''}</h3>
+      <div class="meta">${p.bairro} · ${p.ref}</div>
+      <div class="tags">
+        <span class="tag">Item ${p.item}</span>
+        <span class="tag">${p.tipo}</span>
+        <span class="tag">${p.faixas} faixa${p.faixas>1?'s':''}</span>
+        ${tagEstudo(p.estudo)}
+      </div>
+      <div class="linhaservico"><b>Último serviço:</b> ${ultimo ? (ultimo.etapa+' — '+formatarData(ultimo.data)) : 'nenhum ainda'}</div>
+      <div class="linhaservico"><b>Próximo previsto:</b> ${proximo ? (proximo.etapa+' — '+formatarData(proximo.data)) : 'sem data cadastrada'}</div>
+    `;
+    cont.appendChild(div);
+  });
+}
+
+document.getElementById('buscaInput').addEventListener('input', renderLista);
+document.querySelectorAll('#chipsEstudo .chip').forEach(c=>{
+  c.onclick = ()=>{
+    document.querySelectorAll('#chipsEstudo .chip').forEach(x=>x.classList.remove('active'));
+    c.classList.add('active');
+    filtroEstudo = c.dataset.e;
+    renderLista();
+  };
+});
+
+/* ========= RENDER DETALHE ========= */
+function renderDetalhe(){
+  const p = pontoAtual;
+  document.getElementById('detTitulo').textContent = `${p.via}${p.desc?(' - '+p.desc):''} - ${p.bairro}`;
+
+  document.getElementById('detInfo').innerHTML = `
+    <div class="row2"><span class="k">Item</span><span class="v">${p.item}</span></div>
+    <div class="row2"><span class="k">Município</span><span class="v">Guaxupé</span></div>
+    <div class="row2"><span class="k">Equipamento</span><span class="v">${p.tipo} · ${p.faixas} faixa${p.faixas>1?'s':''}</span></div>
+    <div class="row2"><span class="k">Referência</span><span class="v">${p.ref}</span></div>
+    <div class="row2"><span class="k">Estudo técnico</span><span class="v">${p.estudo}</span></div>
+  `;
+
+  const enderecoBusca = encodeURIComponent(`${p.via} ${p.desc} ${p.bairro} Guaxupé MG`);
+  document.getElementById('detMapa').href = `https://www.google.com/maps/search/?api=1&query=${enderecoBusca}`;
+
+  const cont = document.getElementById('listaEtapas');
+  cont.innerHTML = '';
+  ETAPAS.forEach(e=>{
+    const s = p.etapas[e];
+    let statusHtml = '<span class="status vazio">Em aberto</span>';
+    if(s.status==='ok') statusHtml = `<span class="status ok">OK · ${formatarData(s.data)}</span>`;
+    else if(s.status==='previsto') statusHtml = `<span class="status">Previsto ${formatarData(s.data)}</span>`;
+    const div = document.createElement('div');
+    div.className = 'etapa';
+    div.innerHTML = `<span class="nome">${e}</span>${statusHtml}`;
+    cont.appendChild(div);
+  });
+}
+
+/* ========= INIT ========= */
+renderResumoGlobal();
+renderLista();
+</script>
+</body>
+</html>
